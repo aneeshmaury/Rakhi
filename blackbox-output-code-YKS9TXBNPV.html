@@ -1,0 +1,126 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Raksha Bandhan Greeting
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Baloo 2', cursive;
+    }
+  </style>
+ </head>
+ <body class="bg-gradient-to-b from-pink-100 via-purple-100 to-indigo-100 min-h-screen flex flex-col items-center justify-center p-6">
+  <div class="max-w-md w-full bg-white rounded-3xl shadow-lg p-8 text-center">
+   <img alt="A colorful Rakhi with traditional Indian design and vibrant colors symbolizing Raksha Bandhan festival" class="mx-auto mb-6 rounded-full shadow-md" height="150" loading="lazy" src="https://storage.googleapis.com/a1aa/image/f9373bd2-e206-4249-0856-bc3151cdacd4.jpg" width="150"/>
+   <h1 class="text-3xl font-bold text-purple-700 mb-4">
+    Raksha Bandhan Greeting
+   </h1>
+   <div class="space-y-4" id="input-section">
+    <input aria-label="Enter your name" autocomplete="off" class="w-full px-4 py-3 rounded-xl border-2 border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500 text-lg" id="nameInput" placeholder="Apna naam likhiye" type="text"/>
+    <button aria-label="Generate greeting" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl transition" id="generateBtn">
+     Wish Bhejain
+    </button>
+   </div>
+   <div class="hidden mt-8 space-y-4" id="wishSection">
+    <p aria-live="polite" class="text-xl text-purple-800 font-semibold select-text" id="wishText">
+    </p>
+    <div class="flex items-center justify-center space-x-2">
+     <input aria-label="Shareable greeting link" class="w-full px-3 py-2 rounded-lg border border-purple-300 text-purple-700 font-mono text-sm select-all" id="shareLink" readonly="" type="text"/>
+     <button aria-label="Copy link to clipboard" class="bg-purple-600 hover:bg-purple-700 text-white p-2 rounded-lg" id="copyBtn" title="Copy link">
+      <i class="fas fa-copy">
+      </i>
+     </button>
+    </div>
+    <p class="text-sm text-purple-600">
+     Link copy kar ke apne bhai-behan ke saath share karein!
+    </p>
+   </div>
+  </div>
+  <script>
+   const nameInput = document.getElementById('nameInput');
+    const generateBtn = document.getElementById('generateBtn');
+    const wishSection = document.getElementById('wishSection');
+    const wishText = document.getElementById('wishText');
+    const shareLink = document.getElementById('shareLink');
+    const copyBtn = document.getElementById('copyBtn');
+    const inputSection = document.getElementById('input-section');
+
+    // Function to get URL parameter by name
+    function getParameterByName(name) {
+      const url = window.location.href;
+      name = name.replace(/[\[\]]/g, '\\$&');
+      const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+      const results = regex.exec(url);
+      if (!results) return null;
+      if (!results[2]) return '';
+      return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
+
+    // Function to update the UI with the wish and link
+    function showWish(name) {
+      const trimmedName = name.trim();
+      if (trimmedName.length === 0) return;
+
+      const wishMessage = `🎁 ${trimmedName}, Raksha Bandhan ki hardik shubhkamnaen! 🎁`;
+      wishText.textContent = wishMessage;
+
+      // Create shareable link with encoded name
+      const baseUrl = window.location.origin + window.location.pathname;
+      const encodedName = encodeURIComponent(trimmedName);
+      const fullLink = `${baseUrl}?name=${encodedName}`;
+      shareLink.value = fullLink;
+
+      wishSection.classList.remove('hidden');
+      inputSection.classList.add('hidden');
+    }
+
+    // On page load, check if name param exists
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlName = getParameterByName('name');
+      if (urlName && urlName.trim().length > 0) {
+        showWish(urlName);
+      }
+    });
+
+    // Generate button click event
+    generateBtn.addEventListener('click', () => {
+      const enteredName = nameInput.value;
+      if (enteredName.trim().length === 0) {
+        alert('Kripya apna naam likhiye.');
+        nameInput.focus();
+        return;
+      }
+      showWish(enteredName);
+      // Update URL without reloading page
+      const baseUrl = window.location.origin + window.location.pathname;
+      const encodedName = encodeURIComponent(enteredName.trim());
+      window.history.replaceState(null, '', `${baseUrl}?name=${encodedName}`);
+    });
+
+    // Copy button click event
+    copyBtn.addEventListener('click', () => {
+      shareLink.select();
+      shareLink.setSelectionRange(0, 99999); // For mobile devices
+      navigator.clipboard.writeText(shareLink.value).then(() => {
+        copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+        setTimeout(() => {
+          copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+        }, 2000);
+      });
+    });
+
+    // Allow pressing Enter key to generate wish
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        generateBtn.click();
+      }
+    });
+  </script>
+ </body>
+</html>
